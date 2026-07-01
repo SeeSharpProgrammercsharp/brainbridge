@@ -1,0 +1,46 @@
+{
+  "name": "brainbridge-vscode",
+  "displayName": "BrainBridge",
+  "description": "Universal AI Memory for VS Code",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.87.0" },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "brainbridge.saveMemory",   "title": "BrainBridge: Save Memory" },
+      { "command": "brainbridge.recallMemory", "title": "BrainBridge: Recall Memory" }
+    ],
+    "configuration": {
+      "title": "BrainBridge",
+      "properties": {
+        "brainbridge.apiKey": {
+          "type": "string",
+          "description": "Your BrainBridge API key"
+        },
+        "brainbridge.gatewayUrl": {
+          "type": "string",
+          "default": "http://localhost:8000",
+          "description": "BrainBridge gateway URL"
+        },
+        "brainbridge.defaultProjectId": {
+          "type": "string",
+          "description": "Default project to save memories into"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "dev": "tsc --watch",
+    "build": "tsc",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@brainbridge/sdk": "*"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.87.0",
+    "typescript": "^5.4.0"
+  }
+}

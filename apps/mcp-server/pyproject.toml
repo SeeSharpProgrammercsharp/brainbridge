@@ -1,0 +1,12 @@
+[project]
+name = "brainbridge-mcp"
+version = "0.1.0"
+description = "BrainBridge MCP Server — exposes memory tools to Claude Code, Cursor, Windsurf, etc."
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+brainbridge-mcp = "main:main"
